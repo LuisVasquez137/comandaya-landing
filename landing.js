@@ -19,8 +19,27 @@
         if (isIOS) {
             note.innerHTML = '10 días gratis, sin tarjeta. En iPhone funciona desde el navegador, sin descargar nada.';
         } else if (isAndroid) {
-            note.innerHTML = '10 días gratis, sin tarjeta. ¿Prefieres la app? <a href="' + PLAY_URL + '" target="_blank" rel="noopener noreferrer">Descárgala en Google Play</a>.';
+            note.innerHTML = '10 días gratis, sin tarjeta. Te registras desde la app. ¿Prefieres el navegador? <a href="/register">Crea tu cuenta en la aplicación web</a>.';
         }
+    }
+
+    // En Android, registrarse es descargar la app: todos los "crear cuenta" llevan a Google Play.
+    if (isAndroid) {
+        var PLAY_ICON = '<svg class="gp-logo" width="20" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8 13.7 12 3.6 22.2c-.3-.3-.4-.7-.4-1.2V3c0-.5.1-.9.4-1.2z" fill="#4285F4"/><path d="M13.7 12 3.6 1.8c.4-.4 1-.4 1.6-.1L17 8.6z" fill="#34A853"/><path d="M13.7 12 17 15.4 5.2 22.3c-.6.3-1.2.3-1.6-.1z" fill="#EA4335"/><path d="M17 8.6l3.4 1.9c1.2.7 1.2 2.3 0 3L17 15.4 13.7 12z" fill="#FBBC04"/></svg>';
+        function toPlay(a, html) {
+            a.href = PLAY_URL;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            if (html) { a.innerHTML = html; a.classList.add('btn-gp'); }
+        }
+        document.querySelectorAll('a[href="/register"]').forEach(function (a) {
+            if (note && note.contains(a)) return;
+            if (a.classList.contains('btn-lg')) toPlay(a, PLAY_ICON + 'Descargar la app gratis');
+            else if (a.classList.contains('nav-mobile-only')) toPlay(a, 'Descargar la app gratis');
+            else toPlay(a, PLAY_ICON + a.textContent.trim());
+        });
+        var portal = document.querySelector('.btn-portal');
+        if (portal) toPlay(portal, PLAY_ICON + 'Descargar app');
     }
 
     // ---------- Navegación ----------
