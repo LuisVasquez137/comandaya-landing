@@ -1,0 +1,233 @@
+// ComandaYa — landing 2026-12
+(function () {
+    'use strict';
+
+    var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.aplicacion.orderapp';
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ---------- Dispositivo ----------
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var isAndroid = /Android/i.test(ua);
+    var device = isIOS ? 'ios' : isAndroid ? 'android' : 'desktop';
+
+    var card = document.querySelector('.device[data-device="' + device + '"]');
+    if (card) card.classList.add('is-you');
+
+    var note = document.querySelector('[data-device-note]');
+    if (note) {
+        if (isIOS) {
+            note.innerHTML = '10 días gratis, sin tarjeta. En iPhone funciona desde el navegador, sin descargar nada.';
+        } else if (isAndroid) {
+            note.innerHTML = '10 días gratis, sin tarjeta. ¿Prefieres la app? <a href="' + PLAY_URL + '" target="_blank" rel="noopener noreferrer">Descárgala en Google Play</a>.';
+        }
+    }
+
+    // ---------- Navegación ----------
+    var nav = document.getElementById('nav');
+    var toggle = document.getElementById('navToggle');
+    var links = document.getElementById('navLinks');
+
+    function setMenu(open) {
+        links.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    }
+    if (toggle && links) {
+        toggle.addEventListener('click', function () { setMenu(!links.classList.contains('is-open')); });
+        links.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    }
+
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+            nav.classList.toggle('is-scrolled', window.scrollY > 8);
+            ticking = false;
+        });
+    }, { passive: true });
+
+    // ---------- Demo del hero: carta -> menú digital ----------
+    var demo = document.getElementById('demo');
+        var status = document.getElementById('panelStatus');
+    var timers = [];
+
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+
+    function resetDemo() {
+        timers.forEach(clearTimeout);
+        timers = [];
+        demo.classList.remove('is-aiming', 'is-flash', 'is-scanning', 'is-reading', 'is-finished');
+        demo.querySelectorAll('.is-in, .is-read').forEach(function (el) { el.classList.remove('is-in', 'is-read'); });
+        status.textContent = 'Leyendo tu carta…';
+    }
+
+    function runDemo() {
+        resetDemo();
+        later(function () { demo.classList.add('is-aiming'); status.textContent = 'Enfocando…'; }, 400);
+        later(function () { demo.classList.add('is-flash'); }, 1300);
+        later(function () { demo.classList.add('is-scanning', 'is-reading'); status.textContent = 'La IA está leyendo…'; }, 1650);
+
+        var t = 1900;
+        for (var i = 0; i < 6; i++) {
+            (function (step, at) {
+                later(function () {
+                    var line = demo.querySelector('.carta-line[data-line="' + step + '"]');
+                    if (line) line.classList.add('is-read');
+                    demo.querySelectorAll('[data-step="' + step + '"]').forEach(function (el) { el.classList.add('is-in'); });
+                    status.textContent = 'Encontré ' + (step + 1) + (step === 0 ? ' platillo' : ' platillos');
+                }, at);
+            })(i, t + i * 260);
+        }
+
+        later(function () {
+            document.getElementById('panelDone').classList.add('is-in');
+            status.textContent = 'Listo';
+            demo.classList.remove('is-flash', 'is-scanning', 'is-reading');
+            demo.classList.add('is-finished');
+            scheduleNext();
+        }, t + 6 * 260 + 250);
+    }
+
+    // Se repite sola mientras el hero está a la vista; se pausa si sales de ahí.
+    var LOOP_PAUSE = 3200;      // tiempo que el menú terminado queda a la vista
+    var visible = false;
+    var loopTimer = null;
+    function scheduleNext() {
+        clearTimeout(loopTimer);
+        loopTimer = setTimeout(function () { if (visible) runDemo(); }, LOOP_PAUSE);
+    }
+    if (demo && !reduceMotion) {
+        status.textContent = 'Leyendo tu carta…';
+        new IntersectionObserver(function (entries) {
+            var was = visible;
+            visible = entries[0].isIntersecting;
+            if (visible && !was) runDemo();
+            if (!visible) { timers.forEach(clearTimeout); clearTimeout(loopTimer); }
+        }, { threshold: 0.35 }).observe(demo);
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) { timers.forEach(clearTimeout); clearTimeout(loopTimer); }
+            else if (visible) runDemo();
+        });
+    }
+
+    // ---------- Pestañas de gestión ----------
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.manage-tabs [role="tab"]'));
+    function selectTab(tab, focus) {
+        tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute('aria-selected', String(on));
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (focus) tab.focus();
+        if (window.matchMedia('(max-width: 900px)').matches) tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+    tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { selectTab(t, false); });
+        t.addEventListener('keydown', function (e) {
+            var next = null;
+            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+            if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+            if (next) { e.preventDefault(); selectTab(next, true); }
+        });
+    });
+
+    // ---------- Precios: moneda por país + mensual / anual ----------
+    // Mismos montos que la app (GetAvailablePlans.kt): Guatemala en quetzales, resto del mundo en dólares.
+    var PRICES = {
+        GTQ: {
+            sym: 'Q', name: 'quetzales', note: 'Precios en quetzales (GTQ).', other: 'Ver en dólares', save: 'ahorra hasta 43%',
+            basico:  { monthly: '175',   annual: '99',    year: '1,188' },
+            pro:     { monthly: '275',   annual: '199',   year: '2,388' },
+            premium: { monthly: '425',   annual: '350',   year: '4,200' }
+        },
+        USD: {
+            sym: '$', name: 'dólares', note: 'Precios en dólares (USD).', other: 'Ver en quetzales', save: 'ahorra hasta 43%',
+            basico:  { monthly: '22.99', annual: '12.99', year: '155.88' },
+            pro:     { monthly: '35.99', annual: '25.99', year: '311.88' },
+            premium: { monthly: '54.99', annual: '44.99', year: '539.88' }
+        }
+    };
+    function detectCurrency() {
+        try {
+            var saved = localStorage.getItem('cy-moneda');
+            if (saved === 'GTQ' || saved === 'USD') return saved;
+        } catch (e) {}
+        var tz = '';
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+        if (tz) return tz === 'America/Guatemala' ? 'GTQ' : 'USD';
+        return /-GT$/i.test(navigator.language || '') ? 'GTQ' : 'USD';
+    }
+    var currency = detectCurrency();
+    var billing = 'annual';
+    var billingButtons = document.querySelectorAll('.billing-opt');
+
+    function renderPrices() {
+        var p = PRICES[currency];
+        billingButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.billing === billing)); });
+        document.querySelectorAll('.plan .amount').forEach(function (el) { el.textContent = p.sym + p[el.dataset.plan][billing]; });
+        document.querySelectorAll('.plan-bill').forEach(function (el) {
+            el.textContent = billing === 'annual' ? p.sym + p[el.dataset.plan].year + ' al año' : 'Pago mes a mes';
+        });
+        document.querySelectorAll('[data-currency-name]').forEach(function (el) { el.textContent = p.name; });
+        var save = document.querySelector('[data-save]');
+        if (save) save.textContent = p.save;
+        var note = document.querySelector('[data-currency-note]');
+        if (note) note.textContent = p.note;
+        var sw = document.getElementById('currencySwitch');
+        if (sw) sw.textContent = p.other;
+    }
+    billingButtons.forEach(function (b) {
+        b.addEventListener('click', function () { billing = b.dataset.billing; renderPrices(); });
+    });
+    var currencySwitch = document.getElementById('currencySwitch');
+    if (currencySwitch) currencySwitch.addEventListener('click', function () {
+        currency = currency === 'GTQ' ? 'USD' : 'GTQ';
+        try { localStorage.setItem('cy-moneda', currency); } catch (e) {}
+        renderPrices();
+    });
+    renderPrices();
+
+    // ---------- Video: loop de cocina; botón cambia a la demo completa con sonido ----------
+    var reel = document.getElementById('reel');
+    var video = document.getElementById('reelVideo');
+    var play = document.getElementById('reelPlay');
+    if (reel && video && play) {
+        var inDemo = false;
+        if (!reduceMotion) {
+            new IntersectionObserver(function (entries) {
+                if (inDemo) return;
+                if (entries[0].isIntersecting) { video.play().catch(function () {}); } else { video.pause(); }
+            }, { threshold: 0.4 }).observe(reel);
+        }
+        play.addEventListener('click', function () {
+            inDemo = true;
+            video.pause();
+            video.loop = false;
+            video.muted = false;
+            video.poster = 'en_accion_poster.jpg';
+            video.src = 'en_accion_web.mp4';
+            video.setAttribute('controls', '');
+            reel.classList.add('is-playing');
+            video.play();
+        });
+        video.addEventListener('ended', function () {
+            if (!inDemo) return;
+            inDemo = false;
+            video.removeAttribute('controls');
+            reel.classList.remove('is-playing');
+            video.muted = true;
+            video.loop = true;
+            video.poster = 'cocina.jpg';
+            video.src = 'cocina.mp4';
+            if (!reduceMotion) video.play().catch(function () {});
+        });
+    }
+
+    // ---------- Año ----------
+    var year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
+})();

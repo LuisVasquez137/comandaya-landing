@@ -2,542 +2,532 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <script>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <meta name="description" content="Sitio web oficial de ComandaYa (Comanda Ya). El mejor sistema y app para la gestión de restaurantes en Guatemala. Toma de pedidos, control de cocina y marketplace con IA.">
-    <meta name="keywords" content="restaurante, gestión, pedidos, cocina, marketplace, proveedores, IA, Guatemala, comanda ya, comandaya app">
-    <title>ComandaYa (Sitio Oficial) - Sistema de Gestión para Restaurantes</title>
+    <title>ComandaYa (Sitio Oficial) - Sistema para restaurantes con IA en Guatemala</title>
+    <meta name="description" content="Tómale una foto a tu menú y ComandaYa lo carga en segundos con IA. Pedidos, cocina, caja, FEL e inventario para restaurantes en Guatemala. Prueba 10 días gratis.">
     <meta name="google-site-verification" content="TKPYIwVj5YZbuNMTl-KE9QUnTvNcYD9EY6D5pOaw3Mg" />
-    <link rel="icon" type="image/png" href="logo-2.png?v=3">
-    <link rel="shortcut icon" href="logo-2.png?v=3">
-    <link rel="apple-touch-icon" href="logo-2.png?v=3">
+    <link rel="canonical" href="https://comandaya.com/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ComandaYa">
+    <meta property="og:locale" content="es_GT">
+    <meta property="og:url" content="https://comandaya.com/">
+    <meta property="og:title" content="ComandaYa: tómale foto a tu menú y empieza a vender">
+    <meta property="og:description" content="La IA carga tu menú en segundos. Pedidos, cocina, caja e inventario en una sola app. 10 días gratis.">
+    <meta property="og:image" content="https://comandaya.com/imagen_principal.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/png" href="icono-comandaya.png?v=4">
+    <link rel="apple-touch-icon" href="icono-comandaya.png?v=4">
+    <meta name="theme-color" content="#0C0D0F">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20260605">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="landing.css?v=20261210e">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "ComandaYa",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Android, iOS (navegador)",
+      "url": "https://comandaya.com/",
+      "offers": { "@type": "Offer", "price": "175", "priceCurrency": "GTQ" }
+    }
+    </script>
 </head>
+<body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
 
-<body class="has-announcement">
-    <!-- Barra de anuncio Shark Tank -->
-    <div class="announcement-bar" id="announcementBar">
-        <div class="announcement-inner">
-            <span class="announcement-text">
-                <span class="announcement-emoji">🏆</span>
-                <strong>¡ComandaYa logró inversión en Shark Tank Guatemala!</strong>
-                <span class="announcement-date">Fuimos parte del programa y conseguimos inversión</span>
-            </span>
-            <span class="announcement-actions">
-                <a href="#sharktank" class="announcement-link">Ver más</a>
-                <a href="https://wa.me/50234749466?text=Hola,%20los%20vi%20en%20Shark%20Tank%20y%20me%20interesa%20ComandaYa" target="_blank" rel="noopener noreferrer" class="announcement-cta">Quiero ComandaYa</a>
-            </span>
-            <button class="announcement-close" id="announcementClose" aria-label="Cerrar anuncio">&times;</button>
-        </div>
-    </div>
+    <header class="nav" id="nav">
+        <div class="wrap nav-row">
+            <a href="#top" class="brand" aria-label="ComandaYa, inicio">
+                <picture>
+                    <source media="(max-width: 430px)" srcset="icono-comandaya.png" width="36" height="36">
+                    <img src="logo-comandaya.png" alt="ComandaYa" width="141" height="36">
+                </picture>
+            </a>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-wrapper">
-                <div class="logo">
-                    <img src="logo.jpg" alt="ComandaYa Logo" class="logo-img">
-                    <span class="logo-text">ComandaYa</span>
-                </div>
-                <ul class="nav-menu" id="navMenu">
-                    <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#caracteristicas">Características</a></li>
-                    <li><a href="#precios">Precios</a></li>
-                    <li><a href="#video">Demo</a></li>
-                    <li><a href="#galeria">Galería</a></li>
-                    <li><a href="#proveedores">Proveedores</a></li>
-                    <li><a href="#contacto">Contacto</a></li>
-                    <li class="mobile-only"><a href="/login">Portal Web</a></li>
-                    <li class="mobile-only"><a href="https://play.google.com/store/apps/details?id=com.aplicacion.orderapp" target="_blank" rel="noopener noreferrer">Descargar App</a></li>
-                </ul>
-                <div class="nav-buttons">
-                    <a href="/login" class="cta-button-outline">Portal Web</a>
-                    <a href="https://play.google.com/store/apps/details?id=com.aplicacion.orderapp" target="_blank" rel="noopener noreferrer" class="cta-button">Descargar App</a>
-                </div>
-                <div class="hamburger" id="hamburger">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </div>
-        </div>
-    </nav>
+            <nav class="nav-links" id="navLinks" aria-label="Principal">
+                <a href="#como-funciona">Cómo funciona</a>
+                <a href="#gestion">Funciones</a>
+                <a href="#precios">Precios</a>
+                <a href="#proveedores">Proveedores</a>
+                <a href="#preguntas">Preguntas</a>
+                <a href="/register" class="nav-mobile-only">Crear cuenta gratis</a>
+            </nav>
 
-    <!-- Sección Shark Tank Guatemala -->
-    <section class="sharktank" id="sharktank">
-        <div class="sharktank-overlay" aria-hidden="true"></div>
-        <div class="sharktank-bubbles" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span>
-        </div>
-        <div class="container">
-            <div class="sharktank-content">
-                <div class="sharktank-text">
-                    <span class="sharktank-tag">🏆 Logramos inversión en Shark Tank Guatemala</span>
-                    <h2 class="sharktank-heading">Fuimos parte de <span>Shark Tank Guatemala</span></h2>
-                    <p>
-                        Entramos al tanque y presentamos ante los inversionistas la plataforma todo-en-uno
-                        con Inteligencia Artificial que está revolucionando la gestión de restaurantes en Guatemala.
-                        Convencimos al panel y <strong>logramos cerrar una inversión</strong>.
-                    </p>
-                    <p class="sharktank-when">
-                        🤝 Conseguimos el respaldo de un inversionista que apuesta por la forma en que
-                        <strong>ComandaYa</strong> transforma la operación de los restaurantes en Guatemala.
-                        Un voto de confianza que hoy compartimos contigo.
-                    </p>
-                    <div class="sharktank-buttons">
-                        <a href="https://wa.me/50234749466?text=Hola,%20los%20vi%20en%20Shark%20Tank%20y%20me%20interesa%20ComandaYa" target="_blank" rel="noopener noreferrer" class="btn-tank">Solicitar demo por WhatsApp</a>
-                    </div>
-                </div>
-                <div class="sharktank-image is-logo">
-                    <img src="logo_blanco_vertical.png" alt="Shark Tank Guatemala 2">
-                </div>
-            </div>
-        </div>
-        <div class="sharktank-wave" aria-hidden="true">
-            <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M0 60L60 50C120 40 240 20 360 26.7C480 33 600 67 720 73.3C840 80 960 60 1080 50C1200 40 1320 40 1380 40L1440 40V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V60Z" fill="#FFD54F"/>
-            </svg>
-        </div>
-    </section>
-
-    <!-- Hero Section -->
-    <section class="hero" id="inicio">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <a href="#sharktank" class="hero-badge">
-                        <span class="hero-badge-emoji">🦈</span> Con inversión de Shark Tank Guatemala
-                    </a>
-                    <h1 class="hero-title">
-                        Gestiona tu restaurante con <span class="highlight">Inteligencia Artificial</span>
-                    </h1>
-                    <p class="hero-subtitle">
-                        La plataforma todo-en-uno que revoluciona la forma de operar tu restaurante. 
-                        Toma de pedidos, control de cocina y marketplace inteligente en una sola app.
-                    </p>
-                    <div class="hero-buttons">
-                        <a href="https://play.google.com/store/apps/details?id=com.aplicacion.orderapp" target="_blank" rel="noopener noreferrer" class="btn-primary">Descargar Gratis</a>
-                       <a href="https://wa.me/50234749466?text=Hola,%20me%20interesa%20ComandaYa" target="_blank" class="btn-secondary-large">Solicitar Demo por WhatsApp</a>
-                    </div>
-                    <div class="hero-stats">
-                        <div class="stat">
-                            <span class="stat-number">3x</span>
-                            <span class="stat-label">Más rápido</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-number">100%</span>
-                            <span class="stat-label">Sin errores</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-number">50+</span>
-                            <span class="stat-label">Restaurantes</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <div class="phone-mockup">
-                        <img src="imagen_principal.jpg" alt="ComandaYa - Toda la información de tu restaurante desde 1 sola app" class="app-screenshot">
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="hero-wave">
-            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M0 0L60 10C120 20 240 40 360 46.7C480 53 600 47 720 43.3C840 40 960 40 1080 46.7C1200 53 1320 67 1380 73.3L1440 80V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V0Z" fill="white"/>
-            </svg>
-        </div>
-    </section>
-
-    <!-- Diferenciadores Clave -->
-    <section class="diferenciadores">
-        <div class="container">
-            <h2 class="section-title">¿Por qué ComandaYa?</h2>
-            <p class="section-subtitle">Tres razones que nos hacen únicos en el mercado</p>
-            
-            <div class="diferenciadores-grid">
-                <div class="diferenciador-card">
-                    <div class="diferenciador-icon">
-                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-                        </svg>
-                    </div>
-                    <h3>Facilidad de Uso</h3>
-                    <p>Interfaz intuitiva que tu equipo aprende en minutos. Sin curvas de aprendizaje complicadas, sin capacitaciones eternas.</p>
-                </div>
-
-                <div class="diferenciador-card featured">
-                    <div class="badge">Revolucionario</div>
-                    <div class="diferenciador-icon">
-                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="10"/>
-                            <path d="M12 16v-4M12 8h.01"/>
-                        </svg>
-                    </div>
-                    <h3>Marketplace con IA</h3>
-                    <p>Nuestra inteligencia artificial conecta tu restaurante con proveedores cercanos, comparando precios automáticamente y sugiriendo las mejores opciones.</p>
-                </div>
-
-                <div class="diferenciador-card">
-                    <div class="diferenciador-icon">
-                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="10"/>
-                            <polyline points="12 6 12 12 16 14"/>
-                        </svg>
-                    </div>
-                    <h3>Comanda a Cocina en Tiempo Real</h3>
-                    <p>Los sistemas tradicionales solo imprimen el pedido. ComandaYa envía la comanda directo a la pantalla de cocina en otro dispositivo y mide cuánto tarda cada platillo en prepararse.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Video Demo -->
-    <section class="video-section" id="video">
-        <div class="container">
-            <h2 class="section-title">Mira ComandaYa en acción</h2>
-            <p class="section-subtitle">Míralo en acción en 25 segundos</p>
-
-            <div class="video-container vertical" id="reelContainer">
-                <video class="reel-video" id="reelVideo" playsinline preload="none" poster="en_accion_poster.jpg">
-                    <source src="en_accion_web.mp4" type="video/mp4">
-                    Tu navegador no soporta video HTML5.
-                </video>
-                <button class="reel-play" id="reelPlay" aria-label="Reproducir video">
-                    <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
-                        <circle cx="40" cy="40" r="40" fill="rgba(255, 193, 7, 0.95)"/>
-                        <path d="M32 25L57 40L32 55V25Z" fill="#1a1a1a"/>
-                    </svg>
+            <div class="nav-actions">
+                <a href="/login" class="btn btn-oro btn-portal">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                    Aplicación web
+                </a>
+                <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú">
+                    <span></span><span></span>
                 </button>
             </div>
         </div>
-    </section>
+    </header>
 
-    <!-- Características Detalladas -->
-    <section class="caracteristicas" id="caracteristicas">
-        <div class="container">
-            <h2 class="section-title">Todo lo que necesitas en una app</h2>
-            
-            <div class="caracteristicas-grid">
-                <div class="caracteristica-item">
-                    <div class="feature-image">
-                        <img src="screenshot_home.png" alt="Toma de pedidos">
+    <main id="contenido">
+        <!-- HERO -->
+        <section class="hero" id="top">
+            <div class="wrap hero-grid">
+                <div class="hero-copy">
+                    <p class="ai-chip">
+                        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z" fill="currentColor"/></svg>
+                        IA incluida en todos los planes
+                    </p>
+                    <h1>Tómale una foto a tu menú y en segundos ya está cargado.</h1>
+                    <p class="hero-sub">
+                        La IA de ComandaYa lee tu carta, separa platillos, precios y tamaños,
+                        y la deja lista para tomar pedidos. Sin teclear uno por uno.
+                    </p>
+                    <div class="hero-ctas">
+                        <a href="/register" class="btn btn-oro btn-lg">Crear mi cuenta gratis</a>
+                        <a href="/login" class="btn btn-line-claro btn-lg">Entrar a la aplicación web</a>
                     </div>
-                    <div class="feature-content">
-                        <h3>Toma de Pedidos Inteligente</h3>
-                        <p>Captura pedidos de forma rápida y precisa. Sistema de categorías, búsqueda instantánea y visualización de disponibilidad en tiempo real.</p>
-                        <ul class="feature-list">
-                            <li>✓ Búsqueda rápida de platillos</li>
-                            <li>✓ Categorización intuitiva</li>
-                            <li>✓ Estado de disponibilidad</li>
-                            <li>✓ Modificadores y extras</li>
+                    <p class="hero-note" data-device-note>
+                        10 días gratis, sin tarjeta. Funciona en computadora, iPhone y Android.
+                    </p>
+                </div>
+
+                <!-- Demostración: de la carta en papel al menú digital -->
+                <div class="demo" id="demo" aria-label="Demostración: una carta en papel se convierte en un menú digital">
+                    <figure class="carta" aria-hidden="true">
+                        <div class="carta-sheet">
+                            <p class="carta-title">Comedor Doña Tere</p>
+                            <p class="carta-cat">Desayunos</p>
+                            <p class="carta-line" data-line="0"><span>Desayuno chapín</span><span>Q35</span></p>
+                            <p class="carta-line" data-line="1"><span>Panqueques con miel</span><span>Q28</span></p>
+                            <p class="carta-cat">Almuerzos</p>
+                            <p class="carta-line" data-line="2"><span>Pepián de pollo</span><span>Q45</span></p>
+                            <p class="carta-line" data-line="3"><span>Hilachas</span><span>Q42</span></p>
+                            <p class="carta-cat">Bebidas</p>
+                            <p class="carta-line" data-line="4"><span>Licuado chico / grande</span><span>Q12 / Q18</span></p>
+                            <p class="carta-line" data-line="5"><span>Café de olla</span><span>Q10</span></p>
+                            <div class="scanline"></div>
+                        </div>
+                        <div class="viewfinder"><i></i><i></i><i></i><i></i></div>
+                        <div class="flash"></div>
+                    </figure>
+
+                    <div class="panel" aria-hidden="true">
+                        <div class="panel-head">
+                            <span class="panel-title">
+                                <svg class="spark" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z" fill="currentColor"/></svg>
+                                Menú con IA
+                            </span>
+                            <span class="panel-status" id="panelStatus">Listo</span>
+                        </div>
+                        <div class="panel-body">
+                            <p class="panel-cat" data-step="0">Desayunos</p>
+                            <div class="dish" data-step="0"><span>Desayuno chapín</span><b>Q35</b></div>
+                            <div class="dish" data-step="1"><span>Panqueques con miel</span><b>Q28</b></div>
+                            <p class="panel-cat" data-step="2">Almuerzos</p>
+                            <div class="dish" data-step="2"><span>Pepián de pollo</span><b>Q45</b></div>
+                            <div class="dish" data-step="3"><span>Hilachas</span><b>Q42</b></div>
+                            <p class="panel-cat" data-step="4">Bebidas</p>
+                            <div class="dish" data-step="4"><span>Licuado <em>2 tamaños</em></span><b>Q12</b></div>
+                            <div class="dish" data-step="5"><span>Café de olla</span><b>Q10</b></div>
+                        </div>
+                        <div class="panel-done" id="panelDone">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                            6 platillos listos para vender
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shark Tank: franja de credibilidad, discreta -->
+        <aside class="tank" aria-label="Reconocimiento">
+            <div class="wrap tank-row">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg>
+                <p>Presentamos ComandaYa en <strong>Shark Tank Guatemala</strong> y cerramos una inversión con el panel.</p>
+            </div>
+        </aside>
+
+        <!-- CÓMO FUNCIONA (secuencia real) -->
+        <section class="steps" id="como-funciona">
+            <div class="wrap">
+                <div class="steps-grid">
+                    <div class="steps-main">
+                    <h2 class="h2">Así de fácil es empezar</h2>
+                    <ol class="steps-list">
+                        <li>
+                            <span class="step-n">1</span>
+                            <div>
+                                <h3>Crea tu cuenta</h3>
+                                <p>Descarga la app en Google Play o entra a la aplicación web desde cualquier navegador, también en iPhone. Te registras en un minuto, sin tarjeta.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-n">2</span>
+                            <div>
+                                <h3>Sube tu menú</h3>
+                                <p>Una foto de tu carta, un PDF o el enlace de tu menú. Puedes subir hasta 8 fotos a la vez. La IA arma categorías, precios, tamaños y opciones; tú solo revisas.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-n">3</span>
+                            <div>
+                                <h3>Toma pedidos</h3>
+                                <p>Tus meseros eligen mesa, platillos y extras desde el celular o la computadora. Se aprende en minutos.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-n">4</span>
+                            <div>
+                                <h3>La cocina lo ve al instante</h3>
+                                <p>La comanda llega a la pantalla de cocina y ComandaYa mide cuánto tarda cada orden. Nada de papelitos perdidos.</p>
+                            </div>
+                        </li>
+                    </ol>
+                    </div>
+
+                    <figure class="reel" id="reel">
+                        <video id="reelVideo" muted loop playsinline preload="metadata" poster="cocina.jpg" width="360" height="640"
+                               aria-label="Una tablet en la cocina recibe una nueva orden">
+                            <source src="cocina.mp4" type="video/mp4">
+                        </video>
+                        <figcaption class="reel-cap">Así llega una orden a la cocina.</figcaption>
+                        <button class="reel-play" id="reelPlay" type="button">
+                            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>
+                            Ver la demo completa (25 s)
+                        </button>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- GESTIÓN: inventario, recetas, costos, personal, caja, reportes -->
+        <section class="manage" id="gestion">
+            <div class="wrap">
+                <div class="manage-head">
+                    <h2 class="h2">Controla tu negocio sin hojas de Excel</h2>
+                    <p>Inventario, recetas, costos y tu equipo, en pantallas simples. Toca cada opción para ver cómo se ve.</p>
+                </div>
+
+                <div class="manage-grid">
+                    <div class="manage-tabs" role="tablist" aria-label="Funciones de gestión">
+                        <button role="tab" id="tab-inv" aria-controls="pane-inv" aria-selected="true" tabindex="0">
+                            <strong>Inventario</strong>
+                            <span>Sabes qué tienes y qué se está acabando.</span>
+                        </button>
+                        <button role="tab" id="tab-rec" aria-controls="pane-rec" aria-selected="false" tabindex="-1">
+                            <strong>Recetas y costos</strong>
+                            <span>Cuánto te cuesta cada platillo y cuánto ganas.</span>
+                        </button>
+                        <button role="tab" id="tab-per" aria-controls="pane-per" aria-selected="false" tabindex="-1">
+                            <strong>Personal</strong>
+                            <span>Cada quien ve solo lo que le toca.</span>
+                        </button>
+                        <button role="tab" id="tab-caja" aria-controls="pane-caja" aria-selected="false" tabindex="-1">
+                            <strong>Caja</strong>
+                            <span>Turnos y cierres que cuadran.</span>
+                        </button>
+                        <button role="tab" id="tab-rep" aria-controls="pane-rep" aria-selected="false" tabindex="-1">
+                            <strong>Reportes</strong>
+                            <span>Tus números del día, sin calculadora.</span>
+                        </button>
+                    </div>
+
+                    <div class="screen">
+                        <!-- Inventario -->
+                        <div class="pane" role="tabpanel" id="pane-inv" aria-labelledby="tab-inv">
+                            <div class="pane-top"><b>Inventario</b><span class="tag-alert">2 por acabarse</span></div>
+                            <div class="stock"><span>Pollo</span><i style="--v:72%"></i><em>18 lb</em></div>
+                            <div class="stock"><span>Tomate</span><i style="--v:54%"></i><em>11 lb</em></div>
+                            <div class="stock is-low"><span>Queso fresco</span><i style="--v:14%"></i><em>2 lb</em></div>
+                            <div class="stock"><span>Arroz</span><i style="--v:80%"></i><em>40 lb</em></div>
+                            <div class="stock is-low"><span>Aguacate</span><i style="--v:10%"></i><em>6 u</em></div>
+                            <p class="pane-foot">Se descuenta solo con cada venta, según tus recetas. <span class="plan-tag">Desde Pro</span></p>
+                        </div>
+                        <!-- Recetas y costos -->
+                        <div class="pane" role="tabpanel" id="pane-rec" aria-labelledby="tab-rec" hidden>
+                            <div class="pane-top"><b>Pepián de pollo</b><span class="muted">Receta</span></div>
+                            <div class="row"><span>Pollo, 1 pieza</span><em>Q9.50</em></div>
+                            <div class="row"><span>Recado de pepián</span><em>Q4.20</em></div>
+                            <div class="row"><span>Arroz y tortillas</span><em>Q2.80</em></div>
+                            <div class="row"><span>Verduras</span><em>Q1.90</em></div>
+                            <div class="sum">
+                                <div><small>Costo</small><b>Q18.40</b></div>
+                                <div><small>Precio</small><b>Q45.00</b></div>
+                                <div class="gain"><small>Ganas</small><b>59%</b></div>
+                            </div>
+                            <p class="pane-foot">Recetas desde Pro. Costo por platillo y ganancia en Premium.</p>
+                        </div>
+                        <!-- Personal -->
+                        <div class="pane" role="tabpanel" id="pane-per" aria-labelledby="tab-per" hidden>
+                            <div class="pane-top"><b>Tu equipo</b><span class="muted">5 personas</span></div>
+                            <div class="person"><i>AR</i><span>Ana Ruiz</span><em>Administrador</em></div>
+                            <div class="person"><i>LM</i><span>Luis Méndez</span><em>Mesero</em></div>
+                            <div class="person"><i>KP</i><span>Karla Pérez</span><em>Cocinero</em></div>
+                            <div class="person"><i>JC</i><span>José Castro</span><em>Cajero</em></div>
+                            <div class="person"><i>DM</i><span>Diego Morales</span><em>Repartidor</em></div>
+                            <p class="pane-foot">Tú decides qué puede ver y hacer cada rol.</p>
+                        </div>
+                        <!-- Caja -->
+                        <div class="pane" role="tabpanel" id="pane-caja" aria-labelledby="tab-caja" hidden>
+                            <div class="pane-top"><b>Turno de la tarde</b><span class="tag-ok">Abierto</span></div>
+                            <div class="row"><span>Efectivo</span><em>Q2,340.00</em></div>
+                            <div class="row"><span>Tarjeta</span><em>Q1,815.50</em></div>
+                            <div class="row"><span>Transferencia</span><em>Q620.00</em></div>
+                            <div class="row"><span>Gastos del turno</span><em>-Q150.00</em></div>
+                            <div class="sum one"><div><small>Total en caja</small><b>Q4,625.50</b></div></div>
+                            <p class="pane-foot">Al cerrar, ComandaYa te dice si cuadra.</p>
+                        </div>
+                        <!-- Reportes -->
+                        <div class="pane" role="tabpanel" id="pane-rep" aria-labelledby="tab-rep" hidden>
+                            <div class="pane-top"><b>Ventas de la semana</b><span class="muted">Q31,480</span></div>
+                            <div class="bars" aria-hidden="true">
+                                <span style="--h:46%"><small>L</small></span><span style="--h:52%"><small>M</small></span><span style="--h:40%"><small>M</small></span><span style="--h:61%"><small>J</small></span><span style="--h:78%"><small>V</small></span><span style="--h:100%"><small>S</small></span><span style="--h:84%"><small>D</small></span>
+                            </div>
+                            <div class="row"><span>Más vendido</span><em>Pepián de pollo</em></div>
+                            <div class="row"><span>Tiempo promedio en cocina</span><em>12 min</em></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Y TAMBIÉN -->
+        <section class="features" id="funciones">
+            <div class="wrap features-grid">
+                <div class="features-intro">
+                    <h2 class="h2">Y también</h2>
+                    <p>Lo usas en el celular, la tablet o la computadora, y todo se sincroniza.</p>
+                </div>
+                <dl class="features-list">
+                    <div>
+                        <dt>Pedidos y mesas</dt>
+                        <dd>Mesas, para llevar y delivery. Complementos, extras y notas para cocina.</dd>
+                    </div>
+                    <div>
+                        <dt>Cocina en tiempo real</dt>
+                        <dd>Pantalla de cocina en otro dispositivo, tiempos de preparación e impresión de órdenes.</dd>
+                    </div>
+                    <div>
+                        <dt>Factura electrónica FEL</dt>
+                        <dd>Factura desde la misma orden, sin pasar datos a otro sistema.</dd>
+                    </div>
+                    <div>
+                        <dt>Reservas y delivery</dt>
+                        <dd>Reservas, repartidores y pedidos de plataformas de delivery en un solo lugar.</dd>
+                    </div>
+                    <div>
+                        <dt>Varias sucursales</dt>
+                        <dd>Administra todas tus sucursales y bodegas desde la misma cuenta.</dd>
+                    </div>
+                    <div>
+                        <dt>Marketplace de proveedores</dt>
+                        <dd>Encuentra proveedores, compara precios y pide por WhatsApp.</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- DISPOSITIVOS -->
+        <section class="devices" id="dispositivos">
+            <div class="wrap">
+                <h2 class="h2">Úsalo en el dispositivo que ya tienes</h2>
+                <div class="devices-grid">
+                    <article class="device" data-device="desktop">
+                        <p class="device-you">Estás aquí</p>
+                        <h3>Computadora</h3>
+                        <p>Entra desde cualquier navegador. Ideal para caja, reportes y administrar el menú.</p>
+                        <a href="/login" class="btn btn-ink">Abrir la aplicación web</a>
+                    </article>
+                    <article class="device" data-device="ios">
+                        <p class="device-you">Estás aquí</p>
+                        <h3>iPhone y iPad</h3>
+                        <p>Úsalo desde Safari, sin descargar nada. Tip: toca Compartir y luego “Agregar a inicio” para tenerlo como app.</p>
+                        <a href="/login" class="btn btn-ink">Abrir la aplicación web</a>
+                    </article>
+                    <article class="device" data-device="android">
+                        <p class="device-you">Estás aquí</p>
+                        <h3>Android</h3>
+                        <p>Descarga la app gratis desde Google Play, o úsalo también desde el navegador.</p>
+                        <a href="https://play.google.com/store/apps/details?id=com.aplicacion.orderapp" target="_blank" rel="noopener noreferrer" class="btn btn-ink btn-gp"><svg class="gp-logo" width="20" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8 13.7 12 3.6 22.2c-.3-.3-.4-.7-.4-1.2V3c0-.5.1-.9.4-1.2z" fill="#4285F4"/><path d="M13.7 12 3.6 1.8c.4-.4 1-.4 1.6-.1L17 8.6z" fill="#34A853"/><path d="M13.7 12 17 15.4 5.2 22.3c-.6.3-1.2.3-1.6-.1z" fill="#EA4335"/><path d="M17 8.6l3.4 1.9c1.2.7 1.2 2.3 0 3L17 15.4 13.7 12z" fill="#FBBC04"/></svg>Descargar en Google Play</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRECIOS -->
+        <section class="pricing" id="precios">
+            <div class="wrap">
+                <div class="pricing-head">
+                    <h2 class="h2">Precios claros, en <span data-currency-name>quetzales</span></h2>
+                    <p>Prueba cualquier plan 10 días gratis. Sin tarjeta. La carga de menú con IA viene incluida en los tres planes.</p>
+                    <div class="billing" role="group" aria-label="Forma de pago">
+                        <button type="button" class="billing-opt" data-billing="monthly" aria-pressed="false">Mensual</button>
+                        <button type="button" class="billing-opt" data-billing="annual" aria-pressed="true">Anual <span data-save>ahorra hasta 43%</span></button>
+                    </div>
+                </div>
+
+                <div class="plans">
+                    <article class="plan">
+                        <h3>Básico</h3>
+                        <p class="plan-for">Para empezar a digitalizar tu negocio</p>
+                        <p class="plan-price"><span class="amount" data-plan="basico">Q99</span><span class="per">/ mes</span></p>
+                        <p class="plan-bill" data-plan="basico">Q1,188 al año</p>
+                        <ul>
+                            <li class="li-ai">Carga de menú con IA</li>
+                            <li>1 sucursal</li>
+                            <li>Hasta 500 órdenes al mes</li>
+                            <li>Recepción de órdenes en cocina</li>
+                            <li>Reportes diarios y mensuales</li>
+                            <li>Platillos más vendidos</li>
+                            <li>Tiempos de entrega de órdenes</li>
+                            <li>Impresión de orden para el cliente</li>
+                            <li>Notificaciones a tus dispositivos</li>
                         </ul>
-                    </div>
-                </div>
+                        <a href="/register" class="btn btn-light">Probar 10 días gratis</a>
+                    </article>
 
-                <div class="caracteristica-item reverse">
-                    <div class="feature-image">
-                        <img src="screenshot_orden.jpg" alt="Control de cocina">
-                    </div>
-                    <div class="feature-content">
-                        <h3>Control Total de tu Cocina</h3>
-                        <p>Visualiza todas las órdenes activas, gestiona mesas y tiempos de espera. Tu cocina siempre organizada y eficiente.</p>
-                        <ul class="feature-list">
-                            <li>✓ Dashboard en tiempo real</li>
-                            <li>✓ Gestión de mesas</li>
-                            <li>✓ Tiempos de preparación</li>
-                            <li>✓ Priorización automática</li>
+                    <article class="plan plan-pop">
+                        <p class="plan-flag">El más elegido</p>
+                        <h3>Pro</h3>
+                        <p class="plan-for">Para controlar inventario y compras</p>
+                        <p class="plan-price"><span class="amount" data-plan="pro">Q199</span><span class="per">/ mes</span></p>
+                        <p class="plan-bill" data-plan="pro">Q2,388 al año</p>
+                        <ul>
+                            <li class="li-ai">Carga de menú con IA</li>
+                            <li><strong>Todo lo del Básico, más:</strong></li>
+                            <li>2 sucursales</li>
+                            <li>Hasta 1,000 órdenes al mes</li>
+                            <li>Gestor de recetas</li>
+                            <li>Control de inventario</li>
+                            <li>Gestión de proveedores</li>
+                            <li>Preparación por lotes</li>
+                            <li>Compras de mercadería</li>
                         </ul>
-                    </div>
-                </div>
+                        <a href="/register" class="btn btn-yellow">Probar 10 días gratis</a>
+                    </article>
 
-                <div class="caracteristica-item">
-                    <div class="feature-image">
-                        <img src="screenshot_marketplace.png" alt="Marketplace">
-                    </div>
-                    <div class="feature-content">
-                        <h3>Marketplace Inteligente</h3>
-                        <p>Encuentra proveedores cercanos, compara precios y realiza pedidos. La IA te recomienda las mejores opciones basándose en calidad, precio y cercanía.</p>
-                        <ul class="feature-list">
-                            <li>✓ Búsqueda geolocalizada</li>
-                            <li>✓ Comparación de precios</li>
-                            <li>✓ Recomendaciones con IA</li>
-                            <li>✓ Pedidos directos a proveedores</li>
+                    <article class="plan">
+                        <h3>Premium</h3>
+                        <p class="plan-for">Para varias sucursales y control de costos</p>
+                        <p class="plan-price"><span class="amount" data-plan="premium">Q350</span><span class="per">/ mes</span></p>
+                        <p class="plan-bill" data-plan="premium">Q4,200 al año</p>
+                        <ul>
+                            <li class="li-ai">Carga de menú con IA</li>
+                            <li><strong>Todo lo del Pro, más:</strong></li>
+                            <li>Hasta 10 sucursales</li>
+                            <li>Hasta 5,000 órdenes al mes</li>
+                            <li>Costo por platillo</li>
+                            <li>Ingresos y gastos</li>
+                            <li>Ganancia bruta y neta</li>
+                            <li>Asistente con IA</li>
+                            <li>Comparación de precios de proveedores</li>
+                            <li>Análisis avanzados</li>
                         </ul>
-                    </div>
+                        <a href="/register" class="btn btn-light">Probar 10 días gratis</a>
+                    </article>
+                </div>
+
+                <p class="pricing-help">¿Dudas sobre qué plan te conviene? <a href="https://wa.me/50234749466?text=Hola,%20quiero%20saber%20qu%C3%A9%20plan%20de%20ComandaYa%20me%20conviene" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a> y te ayudamos a elegir.</p>
+                <p class="pricing-currency"><span data-currency-note>Precios en quetzales (GTQ).</span> <button type="button" class="link-btn" id="currencySwitch">Ver en dólares</button></p>
+            </div>
+        </section>
+
+        <!-- PROVEEDORES -->
+        <section class="suppliers" id="proveedores">
+            <div class="wrap suppliers-row">
+                <div>
+                    <h2 class="h2">¿Vendes insumos a restaurantes?</h2>
+                    <p>Publica tus productos y precios gratis. Los restaurantes que usan ComandaYa te encuentran y te piden por WhatsApp.</p>
+                </div>
+                <div class="suppliers-cta">
+                    <a href="/proveedores" class="btn btn-yellow">Ir al Portal de Proveedores</a>
+                    <p>Entras con tu número de WhatsApp.</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Benefits Section -->
-    <section class="benefits">
-        <div class="container">
-            <h2 class="section-title">Beneficios reales para tu negocio</h2>
-            
-            <div class="benefits-grid">
-                <div class="benefit-card">
-                    <div class="benefit-icon">📊</div>
-                    <h4>Reduce costos</h4>
-                    <p>Ahorra hasta un 30% en compras gracias al marketplace comparador</p>
-                </div>
-                
-                <div class="benefit-card">
-                    <div class="benefit-icon">⚡</div>
-                    <h4>Aumenta velocidad</h4>
-                    <p>Procesa pedidos 3x más rápido que con métodos tradicionales</p>
-                </div>
-                
-                <div class="benefit-card">
-                    <div class="benefit-icon">❌</div>
-                    <h4>Elimina errores</h4>
-                    <p>Adiós a los pedidos mal tomados o extraviados</p>
-                </div>
-                
-                <div class="benefit-card">
-                    <div class="benefit-icon">😊</div>
-                    <h4>Mejora satisfacción</h4>
-                    <p>Clientes más felices con tiempos precisos y servicio ágil</p>
-                </div>
-                
-                <div class="benefit-card">
-                    <div class="benefit-icon">📈</div>
-                    <h4>Crece tu negocio</h4>
-                    <p>Reportes y análisis para tomar mejores decisiones</p>
-                </div>
-                
-                <div class="benefit-card">
-                    <div class="benefit-icon">🔒</div>
-                    <h4>Datos seguros</h4>
-                    <p>Toda tu información protegida en la nube</p>
+        <!-- PREGUNTAS -->
+        <section class="faq" id="preguntas">
+            <div class="wrap faq-grid">
+                <h2 class="h2">Preguntas frecuentes</h2>
+                <div class="faq-list">
+                    <details>
+                        <summary>¿Funciona en iPhone?</summary>
+                        <p>Sí. En iPhone y iPad se usa desde el navegador, con la aplicación web, sin descargar nada. Puedes agregarlo a tu pantalla de inicio para abrirlo como una app.</p>
+                    </details>
+                    <details>
+                        <summary>Mi menú está escrito a mano. ¿Igual lo lee?</summary>
+                        <p>Sí. Toma una foto clara de tu carta, aunque sea a mano o una pizarra. La IA te muestra lo que entendió y tú corriges antes de guardar.</p>
+                    </details>
+                    <details>
+                        <summary>¿La IA para cargar el menú cuesta extra?</summary>
+                        <p>No. Viene incluida en todos los planes, también en el Básico y en la prueba gratis.</p>
+                    </details>
+                    <details>
+                        <summary>¿Necesito tarjeta para la prueba gratis?</summary>
+                        <p>No. Tienes 10 días para usarlo con todo. Si no te convence, no pagas nada.</p>
+                    </details>
+                    <details>
+                        <summary>¿Puedo usarlo en varias sucursales?</summary>
+                        <p>Sí. El plan Pro incluye 2 sucursales y el Premium hasta 10, todas administradas desde la misma cuenta.</p>
+                    </details>
+                    <details>
+                        <summary>¿Necesito comprar equipo especial?</summary>
+                        <p>No. Funciona en los celulares, tablets o computadoras que ya tienes. Si quieres imprimir comandas, se conecta a una impresora.</p>
+                    </details>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Galería de Screenshots -->
-    <section class="galeria" id="galeria">
-        <div class="container">
-            <h2 class="section-title">La app en detalle</h2>
-            <p class="section-subtitle">Explora cada funcionalidad</p>
-            
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="screenshot_home.png" alt="Pantalla principal">
-                    <div class="gallery-overlay">
-                        <h4>Pantalla Principal</h4>
-                        <p>Vista general de tu restaurante</p>
-                    </div>
-                </div>
-                
-                <div class="gallery-item">
-                    <img src="screenshot_orden.jpg" alt="Nueva orden">
-                    <div class="gallery-overlay">
-                        <h4>Toma de Pedidos</h4>
-                        <p>Interfaz rápida e intuitiva</p>
-                    </div>
-                </div>
-                
-                <div class="gallery-item">
-                    <img src="screenshot_marketplace.png" alt="Marketplace">
-                    <div class="gallery-overlay">
-                        <h4>Marketplace IA</h4>
-                        <p>Encuentra proveedores inteligentemente</p>
-                    </div>
+        <!-- CTA FINAL -->
+        <section class="final luz-amarilla">
+            <div class="wrap final-inner">
+                <h2>Tu menú puede estar cargado antes de que termine tu café.</h2>
+                <div class="final-ctas">
+                    <a href="/register" class="btn btn-ink btn-lg">Crear mi cuenta gratis</a>
+                    <a href="https://wa.me/50234749466?text=Hola,%20me%20interesa%20ComandaYa" target="_blank" rel="noopener noreferrer" class="btn btn-line btn-lg">Pedir una demo por WhatsApp</a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Testimonials -->
-    <section class="testimonials">
-        <div class="container">
-            <h2 class="section-title">Lo que dicen nuestros clientes</h2>
-            
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="stars">★★★★★</div>
-                    <p class="testimonial-text">"ComandaYa transformó completamente nuestro restaurante. El marketplace nos ha ahorrado miles de quetzales comparando proveedores."</p>
-                    <div class="testimonial-author">
-                        <strong>María González</strong>
-                        <span>Restaurante El Sabor</span>
-                    </div>
-                </div>
-                
-                <div class="testimonial-card">
-                    <div class="stars">★★★★★</div>
-                    <p class="testimonial-text">"La facilidad de uso es increíble. Mis meseros se adaptaron en un día y ahora no podemos trabajar sin ComandaYa."</p>
-                    <div class="testimonial-author">
-                        <strong>Carlos Méndez</strong>
-                        <span>Pizzería Don Carlos</span>
-                    </div>
-                </div>
-                
-                <div class="testimonial-card">
-                    <div class="stars">★★★★★</div>
-                    <p class="testimonial-text">"El sistema de tiempos en cocina es un cambio total. Ya no hay confusiones y los clientes están más satisfechos."</p>
-                    <div class="testimonial-author">
-                        <strong>Ana Rodríguez</strong>
-                        <span>Café Artesanal</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    </main>
 
-    <!-- Precios -->
-    <section class="pricing" id="precios">
-        <div class="container">
-            <h2 class="section-title">Planes para cada tipo de negocio</h2>
-            <p class="section-subtitle">Restaurante, pizzería, taquería, cafetería, crepería y más</p>
-
-            <div class="pricing-trial">
-                🎉 <strong>10 días de prueba TOTALMENTE GRATIS</strong> — si no te convence, no pagas nada. Sin tarjeta.
-            </div>
-
-            <div class="pricing-grid">
-                <div class="pricing-card">
-                    <h3 class="pricing-name">Básico</h3>
-                    <p class="pricing-desc">Ideal para empezar a digitalizar tu negocio</p>
-                    <div class="pricing-price">
-                        <span class="pricing-amount">Q175</span>
-                        <span class="pricing-period">/ mes</span>
-                    </div>
-                    <p class="pricing-annual">o <strong>Q99/mes</strong> pagando anual <span>(Q1,188/año)</span></p>
-                    <a href="https://wa.me/50234749466?text=Hola,%20me%20interesa%20el%20plan%20B%C3%A1sico%20de%20ComandaYa" target="_blank" rel="noopener noreferrer" class="pricing-btn">Empezar gratis</a>
-                </div>
-
-                <div class="pricing-card featured">
-                    <div class="pricing-badge">Más popular</div>
-                    <h3 class="pricing-name">Pro</h3>
-                    <p class="pricing-desc">El equilibrio perfecto para crecer</p>
-                    <div class="pricing-price">
-                        <span class="pricing-amount">Q275</span>
-                        <span class="pricing-period">/ mes</span>
-                    </div>
-                    <p class="pricing-annual">o <strong>Q199/mes</strong> pagando anual <span>(Q2,388/año)</span></p>
-                    <a href="https://wa.me/50234749466?text=Hola,%20me%20interesa%20el%20plan%20Pro%20de%20ComandaYa" target="_blank" rel="noopener noreferrer" class="pricing-btn">Empezar gratis</a>
-                </div>
-
-                <div class="pricing-card">
-                    <h3 class="pricing-name">Premium</h3>
-                    <p class="pricing-desc">Para operaciones grandes y multi-sucursal</p>
-                    <div class="pricing-price">
-                        <span class="pricing-amount">Q425</span>
-                        <span class="pricing-period">/ mes</span>
-                    </div>
-                    <p class="pricing-annual">o <strong>Q350/mes</strong> pagando anual <span>(Q4,200/año)</span></p>
-                    <a href="https://wa.me/50234749466?text=Hola,%20me%20interesa%20el%20plan%20Premium%20de%20ComandaYa" target="_blank" rel="noopener noreferrer" class="pricing-btn">Empezar gratis</a>
-                </div>
-            </div>
-
-            <p class="pricing-note">Tecnología de las grandes cadenas, a un precio accesible para tu negocio.</p>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <!-- Sección Proveedores -->
-    <section class="proveedores-section" id="proveedores">
-        <div class="container">
-            <div class="proveedores-content">
-                <div class="proveedores-text">
-                    <span class="proveedores-badge">Para proveedores</span>
-                    <h2>¿Vendés insumos a restaurantes?</h2>
-                    <p>Registrate en ComandaYa y empezá a recibir pedidos de restaurantes directamente por WhatsApp. Cargá tus productos, precios y presentaciones en minutos.</p>
-                    <ul class="proveedores-list">
-                        <li>✓ Sin costo para proveedores</li>
-                        <li>✓ Los restaurantes te encuentran solos</li>
-                        <li>✓ Pedidos por WhatsApp</li>
-                    </ul>
-                </div>
-                <div class="proveedores-cta">
-                    <div id="proveedorBtn" class="proveedor-btn-wrap">
-                        <!-- El botón se genera dinámicamente según si ya se registró -->
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="cta-section" id="contacto">
-        <div class="container">
-            <div class="cta-content">
-                <h2>¿Listo para revolucionar tu restaurante?</h2>
-                <p>Únete a los restaurantes más exitosos de Guatemala</p>
-                <div class="cta-buttons">
-                    <a href="https://play.google.com/store/apps/details?id=com.aplicacion.orderapp" target="_blank" rel="noopener noreferrer" class="btn-primary-large">Descargar Gratis</a>
-                   <a href="https://wa.me/50234749466?text=Hola,%20me%20interesa%20ComandaYa" target="_blank" class="btn-secondary-large">Solicitar Demo por WhatsApp</a>
-                </div>
-                <p class="cta-note">✓ Sin compromiso  ✓ Setup en minutos  ✓ Soporte en español</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <div class="footer-logo">
-                        <img src="logo.jpg" alt="ComandaYa">
-                        <span>ComandaYa</span>
-                    </div>
-                    <p>Gestión inteligente para restaurantes del futuro</p>
-                </div>
-                
-                <div class="footer-section">
-                    <h4>Producto</h4>
-                    <ul>
-                        <li><a href="#caracteristicas">Características</a></li>
-                        <li><a href="#video">Demo</a></li>
-                        <li><a href="#precios">Precios</a></li>
-                        <li><a href="#">FAQ</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-section">
-                    <h4>Legal</h4>
-                    <ul>
-                        <li><a href="terminos.html">Términos y Condiciones</a></li>
-                        <li><a href="privacidad.html">Política de Privacidad</a></li>
-                        <li><a href="#contacto">Contacto</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-section">
-                    <h4>Contacto</h4>
-                    <ul>
-                        <li>📧 comandayalatam.@gmail.com</li>
-                        <li>📱 +502 3474-9466</li>
-                        <li>📍 Guatemala, Guatemala</li>
-                    </ul>
-                </div>
+        <div class="wrap footer-grid">
+            <div>
+                <a href="#top" class="brand brand-footer">
+                    <img src="logo-comandaya.png" alt="ComandaYa" width="157" height="40" loading="lazy">
+                </a>
+                <p class="footer-tag">Sistema para restaurantes hecho en Guatemala.</p>
             </div>
-            
-            <div class="footer-bottom">
-                <p>&copy; 2026 ComandaYa. Todos los derechos reservados.</p>
-                <div class="social-links">
-                    <a href="#" aria-label="Facebook">FB</a>
-                    <a href="#" aria-label="Instagram">IG</a>
-                    <a href="#" aria-label="Twitter">TW</a>
-                </div>
-            </div>
+            <nav aria-label="Producto">
+                <h3>Producto</h3>
+                <a href="#como-funciona">Cómo funciona</a>
+                <a href="#precios">Precios</a>
+                <a href="#preguntas">Preguntas</a>
+                <a href="/login">Aplicación web</a>
+            </nav>
+            <nav aria-label="Contacto">
+                <h3>Contacto</h3>
+                <a href="https://wa.me/50234749466" target="_blank" rel="noopener noreferrer">WhatsApp +502 3474-9466</a>
+                <a href="mailto:comandayalatam@gmail.com">comandayalatam@gmail.com</a>
+                <span>Guatemala, Guatemala</span>
+            </nav>
+            <nav aria-label="Legal">
+                <h3>Legal</h3>
+                <a href="terminos.html">Términos y condiciones</a>
+                <a href="privacidad.html">Política de privacidad</a>
+            </nav>
+        </div>
+        <div class="wrap footer-bottom">
+            <p>&copy; <span id="year">2026</span> ComandaYa</p>
         </div>
     </footer>
 
-    <script src="script.js?v=20260605"></script>
-    <script>
-    // Botón para proveedores
-    (function() {
-        const container = document.getElementById('proveedorBtn');
-        if (!container) return;
-        container.innerHTML =
-            '<a href="/proveedores" class="btn-proveedor-new">' +
-            '🛒 Portal de Proveedores</a>' +
-            '<p class="proveedor-btn-note">Registrate o ingresá con tu número de WhatsApp</p>';
-    })();
-    </script>
+    <script src="landing.js?v=20261210e"></script>
 </body>
 </html>
