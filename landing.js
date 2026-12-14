@@ -11,6 +11,20 @@
     var isAndroid = /Android/i.test(ua);
     var device = isIOS ? 'ios' : isAndroid ? 'android' : 'desktop';
 
+    // ---------- Analítica (GA4) ----------
+    // gtag se carga en index.html. Si un bloqueador lo impide, track() no hace nada y la página sigue igual.
+    function track(name, params) {
+        try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+    }
+    // Zona de la página donde ocurrió el clic: id de la sección, o nav / footer.
+    function zoneOf(el) {
+        if (el.closest('.nav')) return 'nav';
+        if (el.closest('.footer')) return 'footer';
+        if (el.closest('.final')) return 'cta_final';
+        var sec = el.closest('section[id]');
+        return sec ? sec.id : 'otro';
+    }
+
     var card = document.querySelector('.device[data-device="' + device + '"]');
     if (card) card.classList.add('is-you');
 
@@ -244,6 +258,58 @@
             video.src = 'cocina.mp4';
             if (!reduceMotion) video.play().catch(function () {});
         });
+    }
+
+    // ---------- Eventos de analítica ----------
+    // Clics en botones y enlaces importantes. Se mira el href al hacer clic porque en Android
+    // los "crear cuenta" ya fueron cambiados a Google Play.
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href]');
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        var p = { ubicacion: zoneOf(a), texto: (a.textContent || '').trim().slice(0, 60), dispositivo: device };
+        if (href.indexOf('play.google.com') !== -1) track('clic_google_play', p);
+        else if (href === '/register') track('clic_registro', p);
+        else if (href === '/login') track('clic_app_web', p);
+        else if (href.indexOf('wa.me') !== -1) track('clic_whatsapp', p);
+        else if (href === '/proveedores') track('clic_portal_proveedores', p);
+        else if (href.indexOf('mailto:') === 0) track('clic_email', p);
+    });
+
+    // Secciones que la persona llegó a ver (una vez por visita): sirve como embudo de scroll.
+    if ('IntersectionObserver' in window) {
+        var seen = {};
+        var secObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+                var id = en.target.id;
+                if (!en.isIntersecting || seen[id]) return;
+                seen[id] = true;
+                track('ver_seccion', { seccion: id });
+                if (id === 'precios') track('ver_precios', { moneda: currency });
+                secObs.unobserve(en.target);
+            });
+        }, { rootMargin: '0px 0px -50% 0px' }); // cuenta cuando la sección llega a la mitad de la pantalla (sirve aunque sea muy alta)
+        document.querySelectorAll('main section[id]').forEach(function (s) { secObs.observe(s); });
+    }
+
+    // Interacciones con la página
+    tabs.forEach(function (t) {
+        t.addEventListener('click', function () { track('ver_funcion', { funcion: t.id.replace('tab-', '') }); });
+    });
+    billingButtons.forEach(function (b) {
+        b.addEventListener('click', function () { track('cambiar_pago', { pago: b.dataset.billing }); });
+    });
+    if (currencySwitch) currencySwitch.addEventListener('click', function () { track('cambiar_moneda', { moneda: currency }); });
+    document.querySelectorAll('.faq details').forEach(function (d) {
+        d.addEventListener('toggle', function () {
+            if (d.open) track('abrir_pregunta', { pregunta: d.querySelector('summary').textContent.trim().slice(0, 90) });
+        });
+    });
+    if (play && video) {
+        // El loop de cocina nunca dispara "ended" (loop = true), así que solo cuenta la demo completa.
+        var demoVideoOn = false;
+        play.addEventListener('click', function () { demoVideoOn = true; track('video_demo_inicio'); });
+        video.addEventListener('ended', function () { if (demoVideoOn) { demoVideoOn = false; track('video_demo_completo'); } });
     }
 
     // ---------- Año ----------
